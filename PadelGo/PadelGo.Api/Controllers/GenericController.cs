@@ -1,21 +1,22 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using PadelGo.Application.Interfaces.Repositories;
+using PadelGo.Application.Interfaces.Services;
+using PadelGo.Domain.Interfaces.Repositories;
 
 namespace PadelGo.Api.Controllers;
 
-public class GenericController<T> : Controller where T : class
+public class GenericController<TDto> : Controller where TDto : class
 {
-    private readonly IGenericRepository<T> _repository;
+    private readonly IGenericService<TDto> _service;
 
-    public GenericController(IGenericRepository<T> repository)
+    public GenericController(IGenericService<TDto> service)
     {
-        _repository = repository;
+        _service = service;
     }
 
     [HttpGet]
     public virtual async Task<IActionResult> GetAsync()
     {
-        var action = await _repository.GetAsync();
+        var action = await _service.GetAsync();
         if (action.IsSuccess)
         {
             return Ok(action.Result);
@@ -26,7 +27,7 @@ public class GenericController<T> : Controller where T : class
     [HttpGet("{id}")]
     public virtual async Task<IActionResult> GetAsync(int id)
     {
-        var action = await _repository.GetAsync(id);
+        var action = await _service.GetAsync(id);
         if (action.IsSuccess)
         {
             return Ok(action.Result);
@@ -35,9 +36,9 @@ public class GenericController<T> : Controller where T : class
     }
 
     [HttpPost]
-    public virtual async Task<IActionResult> PostAsync(T model)
+    public virtual async Task<IActionResult> PostAsync(TDto model)
     {
-        var action = await _repository.AddAsync(model);
+        var action = await _service.AddAsync(model);
         if (action.IsSuccess)
         {
             return Ok(action.Result);
@@ -46,9 +47,9 @@ public class GenericController<T> : Controller where T : class
     }
 
     [HttpPut]
-    public virtual async Task<IActionResult> PutAsync(T model)
+    public virtual async Task<IActionResult> PutAsync(TDto model)
     {
-        var action = await _repository.UpdateAsync(model);
+        var action = await _service.UpdateAsync(model);
         if (action.IsSuccess)
         {
             return Ok(action.Result);
@@ -59,7 +60,7 @@ public class GenericController<T> : Controller where T : class
     [HttpDelete("{id}")]
     public virtual async Task<IActionResult> DeleteAsync(int id)
     {
-        var action = await _repository.DeleteAsync(id);
+        var action = await _service.DeleteAsync(id);
         if (action.IsSuccess)
         {
             return NoContent();

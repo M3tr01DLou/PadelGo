@@ -1,14 +1,17 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using PadelGo.Application.Interfaces.Repositories;
-using PadelGo.Domain.Entities;
+using PadelGo.Application.DTOs;
+using PadelGo.Application.Interfaces.Services;
 
 namespace PadelGo.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class CourtTypesController : GenericController<CourtType>
+public class CourtTypesController : GenericController<CourtTypeDTO>
 {
-    public CourtTypesController(IGenericRepository<CourtType> repository) : base(repository)
+    private readonly ICourtTypeService _courtTypeService;
+
+    public CourtTypesController(ICourtTypeService courtTypeService) : base(courtTypeService)
     {
+        _courtTypeService = courtTypeService;
     }
 }

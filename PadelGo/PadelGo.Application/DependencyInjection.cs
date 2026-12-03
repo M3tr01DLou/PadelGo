@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using PadelGo.Application.Implementations;
-using PadelGo.Application.Interfaces.UnitsOfWork;
+using PadelGo.Application.Implementations.Services;
+using PadelGo.Application.Interfaces.Services;
 
 namespace PadelGo.Application;
 
@@ -8,7 +8,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        services.AddScoped(typeof(IGenericUnitOfWork<>), typeof(GenericUnitOfWork<>));
+        services.AddScoped<ICourtTypeService, CourtTypeService>();
 
         return services;
     }

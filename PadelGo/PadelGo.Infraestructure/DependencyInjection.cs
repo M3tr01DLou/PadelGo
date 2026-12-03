@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using PadelGo.Application.Interfaces.Repositories;
+using PadelGo.Domain.Interfaces.Repositories;
 using PadelGo.Infraestructure.Data;
 using PadelGo.Infraestructure.Implementations;
 
@@ -12,6 +12,7 @@ public static class DependencyInjection
     {
         services.AddDbContext<DataContext>(opt => opt.UseSqlServer(connectionString));
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+        services.AddScoped<ICourtTypeRepository, CourtTypeRepository>();
 
         return services;
     }
