@@ -2,17 +2,17 @@
 
 namespace PadelGo.Application.Interfaces.Services;
 
-public interface IGenericService<TDto> where TDto : class
+public interface IGenericService<T> where T : class
 {
-    Task<ActionResponse<TDto>> GetAsync(int id);
+    Task<ActionResponse<T>> GetAsync(int id);
 
-    Task<ActionResponse<IEnumerable<TDto>>> GetAsync();
+    Task<ActionResponse<IEnumerable<T>>> GetAsync();
 
-    Task<ActionResponse<TDto>> AddAsync(TDto entity);
+    Task<ActionResponse<T>> AddAsync(T entity);
 
-    Task<ActionResponse<TDto>> DeleteAsync(int id);
+    Task<ActionResponse<T>> DeleteAsync(int id);
 
-    Task<ActionResponse<TDto>> UpdateAsync(TDto entity);
+    Task<ActionResponse<T>> UpdateAsync(T entity);
 
     //Task<ActionResponse<IEnumerable<T>>> GetAsync(PaginationDTO pagination);
 

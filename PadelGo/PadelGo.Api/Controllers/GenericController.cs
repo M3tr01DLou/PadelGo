@@ -1,19 +1,20 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using PadelGo.Application.Interfaces.Services;
-using PadelGo.Domain.Interfaces.Repositories;
 
 namespace PadelGo.Api.Controllers;
 
-public class GenericController<TDto> : Controller where TDto : class
+public class GenericController<T> : Controller where T : class
 {
-    private readonly IGenericService<TDto> _service;
+    private readonly IGenericService<T> _service;
 
-    public GenericController(IGenericService<TDto> service)
+    public GenericController(IGenericService<T> service)
     {
         _service = service;
     }
 
     [HttpGet]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public virtual async Task<IActionResult> GetAsync()
     {
         var action = await _service.GetAsync();
@@ -25,6 +26,8 @@ public class GenericController<TDto> : Controller where TDto : class
     }
 
     [HttpGet("{id}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public virtual async Task<IActionResult> GetAsync(int id)
     {
         var action = await _service.GetAsync(id);
@@ -36,7 +39,9 @@ public class GenericController<TDto> : Controller where TDto : class
     }
 
     [HttpPost]
-    public virtual async Task<IActionResult> PostAsync(TDto model)
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public virtual async Task<IActionResult> PostAsync(T model)
     {
         var action = await _service.AddAsync(model);
         if (action.IsSuccess)
@@ -47,7 +52,9 @@ public class GenericController<TDto> : Controller where TDto : class
     }
 
     [HttpPut]
-    public virtual async Task<IActionResult> PutAsync(TDto model)
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public virtual async Task<IActionResult> PutAsync(T model)
     {
         var action = await _service.UpdateAsync(model);
         if (action.IsSuccess)
@@ -58,6 +65,8 @@ public class GenericController<TDto> : Controller where TDto : class
     }
 
     [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public virtual async Task<IActionResult> DeleteAsync(int id)
     {
         var action = await _service.DeleteAsync(id);

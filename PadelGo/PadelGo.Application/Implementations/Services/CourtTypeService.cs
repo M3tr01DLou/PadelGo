@@ -1,22 +1,12 @@
-﻿using PadelGo.Application.DTOs;
-using PadelGo.Application.Interfaces.Services;
-using PadelGo.Application.Mappings;
+﻿using PadelGo.Application.Interfaces.Services;
 using PadelGo.Domain.Entities;
 using PadelGo.Domain.Interfaces.Repositories;
 
 namespace PadelGo.Application.Implementations.Services;
 
-public class CourtTypeService : GenericService<CourtType, CourtTypeDTO>, ICourtTypeService
+public class CourtTypeService : GenericService<CourtType>, ICourtTypeService
 {
-    private readonly ICourtTypeRepository _courtTypeRepository;
-
-    public CourtTypeService(ICourtTypeRepository courtTypeRepository)
-        : base(
-            courtTypeRepository,
-            entity => entity.ToDto(),
-            dto => dto.ToEntity()
-        )
+    public CourtTypeService(IGenericRepository<CourtType> repository) : base(repository)
     {
-        _courtTypeRepository = courtTypeRepository;
     }
 }
